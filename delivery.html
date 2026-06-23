@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大米 AI操作系统 · 三个月陪跑交付清单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF9F4;
+    --paper-2:#F4F0E7;
+    --paper-3:#EDE7DA;
+    --hong:#8E2B30;
+    --hong-deep:#6F2025;
+    --ink:#2B2724;
+    --brown:#6B6259;
+    --gray:#A8A094;
+    --line:rgba(43,39,36,.13);
+    --line-soft:rgba(43,39,36,.07);
+    --serif-cn:"Noto Serif SC","Songti SC",serif;
+    --serif-en:"Cormorant Garamond",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:var(--serif-cn);
+    background:#DDD9D1;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:40px 20px 60px;
+  }
+
+  /* ===== POSTER SHELL ===== */
+  .poster{
+    background:var(--paper);
+    width:100%;
+    max-width:420px;
+    border:1px solid var(--line);
+    box-shadow:0 24px 72px rgba(43,39,36,.14);
+    position:relative;
+  }
+
+  /* ===== HEADER ===== */
+  .ph{
+    background:var(--hong);
+    padding:38px 30px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .ph::before{
+    content:'';position:absolute;
+    top:-50px;right:-50px;
+    width:200px;height:200px;
+    border-radius:50%;
+    border:1px solid rgba(251,249,244,.08);
+  }
+  .ph::after{
+    content:'';position:absolute;
+    bottom:-70px;left:-20px;
+    width:160px;height:160px;
+    border-radius:50%;
+    border:1px solid rgba(251,249,244,.05);
+  }
+  .ph-brand{
+    font-family:var(--serif-cn);
+    font-size:12px;
+    color:rgba(251,249,244,.5);
+    letter-spacing:.32em;
+    margin-bottom:18px;
+    position:relative;z-index:1;
+  }
+  .ph-title{
+    font-family:var(--serif-cn);
+    font-size:28px;
+    color:#FBF9F4;
+    font-weight:700;
+    letter-spacing:.04em;
+    line-height:1.35;
+    position:relative;z-index:1;
+  }
+  .ph-en{
+    font-family:var(--serif-en);
+    font-size:12px;
+    color:rgba(251,249,244,.4);
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    display:block;
+    margin-top:9px;
+    font-weight:400;
+    position:relative;z-index:1;
+  }
+  .ph-badge{
+    display:inline-flex;
+    align-items:baseline;
+    gap:6px;
+    border:1px solid rgba(251,249,244,.22);
+    background:rgba(251,249,244,.09);
+    padding:9px 16px;
+    margin-top:20px;
+    border-radius:2px;
+    position:relative;z-index:1;
+  }
+  .ph-badge .num{
+    font-family:var(--serif-en);
+    font-size:30px;
+    color:#FBF9F4;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  .ph-badge .unit{
+    font-family:var(--serif-cn);
+    font-size:13px;
+    color:rgba(251,249,244,.65);
+    letter-spacing:.1em;
+  }
+
+  /* ===== SEC LABEL ===== */
+  .sec-label{
+    display:flex;align-items:center;gap:13px;
+  }
+  .sec-label .cn{
+    font-family:var(--serif-cn);font-weight:600;
+    color:var(--hong);font-size:13px;
+    letter-spacing:.3em;white-space:nowrap;
+  }
+  .sec-label .en{
+    font-family:var(--serif-en);font-size:11px;
+    letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gray);white-space:nowrap;
+  }
+  .sec-label .ext{flex:1;height:1px;background:var(--line)}
+
+  /* ===== MONTHS ===== */
+  .months-wrap{padding:26px 28px 0}
+  .stage{
+    display:flex;
+    border:1px solid var(--line);
+    background:var(--paper);
+    overflow:hidden;
+  }
+  .stage+.stage{border-top:none}
+  .stage-mark{
+    flex-shrink:0;width:76px;
+    border-right:1px solid var(--line);
+    text-align:center;
+    display:flex;flex-direction:column;
+    justify-content:flex-start;align-items:center;
+    background:var(--paper-2);
+    padding:20px 6px 16px;
+    gap:0;
+  }
+  .stage-mark .mo{
+    font-family:var(--serif-en);
+    font-size:26px;color:var(--hong);
+    font-weight:500;line-height:1;
+  }
+  .stage-mark .mo-cn{
+    font-family:var(--serif-cn);
+    font-size:10px;color:var(--gray);
+    letter-spacing:.14em;margin-top:5px;
+  }
+  .stage-mark .ph{
+    font-family:var(--serif-en);
+    font-size:8px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--hong);
+    opacity:.55;margin-top:8px;
+    line-height:1.5;text-align:center;
+  }
+  .stage-body{flex:1;padding:20px 20px}
+  .stage-body .s-phase{
+    font-family:var(--serif-en);
+    font-size:9.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--hong);
+    margin-bottom:5px;font-weight:600;
+  }
+  .stage-body h4{
+    font-family:var(--serif-cn);
+    font-size:15.5px;color:var(--ink);
+    font-weight:600;letter-spacing:.04em;
+    margin-bottom:13px;line-height:1.4;
+  }
+  .stage-body h4 .badge{
+    display:inline-block;
+    font-family:var(--serif-en);
+    font-size:8.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--hong);
+    border:1px solid rgba(142,43,48,.3);
+    padding:2px 7px;border-radius:1px;
+    vertical-align:middle;margin-left:6px;
+    font-weight:600;
+  }
+
+  /* ===== CHECKLIST ===== */
+  .chk{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .chk li{
+    display:flex;align-items:flex-start;gap:7px;
+    font-family:var(--serif-cn);
+    font-size:13.5px;color:var(--brown);
+    line-height:1.55;letter-spacing:.02em;
+  }
+  .chk li::before{
+    content:'✓';
+    font-family:var(--serif-en);
+    font-size:12px;color:var(--hong);
+    font-weight:600;flex-shrink:0;
+    margin-top:1px;width:13px;
+  }
+  .chk li .note{
+    display:block;
+    font-size:11.5px;color:var(--gray);
+    letter-spacing:.03em;margin-top:2px;
+  }
+
+  /* ===== COMPARE TABLE ===== */
+  .cmp-wrap{padding:24px 28px}
+  .cmp-table{
+    width:100%;border-collapse:collapse;
+    font-family:var(--serif-cn);
+  }
+  .cmp-table thead th{
+    padding:8px 10px;
+    font-size:11.5px;font-weight:600;
+    letter-spacing:.1em;
+    background:var(--paper-3);
+    color:var(--ink);
+    border-bottom:1px solid var(--line);
+    text-align:left;
+  }
+  .cmp-table thead th.hl{color:var(--hong)}
+  .cmp-table td{
+    padding:9px 10px;
+    vertical-align:top;
+    border-bottom:1px solid var(--line-soft);
+    line-height:1.55;
+  }
+  .cmp-table tr:last-child td{border-bottom:none}
+  .cmp-table .lbl{
+    font-size:12.5px;color:var(--ink);
+    font-weight:600;white-space:nowrap;
+    width:22%;
+  }
+  .cmp-table .old{
+    font-size:12px;color:var(--gray);
+    width:37%;
+  }
+  .cmp-table .new{
+    font-size:12.5px;color:var(--ink);
+    width:41%;
+  }
+  .cmp-table .new strong{color:var(--hong);font-weight:600}
+
+  /* ===== CLOSING CARD ===== */
+  .close-card{
+    margin:0 28px 28px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:22px 22px;
+    position:relative;
+  }
+  .close-card .seal{
+    position:absolute;top:16px;right:16px;
+    width:42px;height:42px;
+    border:1.2px solid var(--hong);border-radius:2px;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    font-family:var(--serif-cn);font-size:10px;
+    color:var(--hong);line-height:1.25;
+    font-weight:500;letter-spacing:.06em;
+  }
+  .close-card .cc-title{
+    font-family:var(--serif-cn);
+    font-size:15px;color:var(--ink);
+    font-weight:600;letter-spacing:.04em;
+    margin-bottom:11px;line-height:1.5;
+    padding-right:50px;
+  }
+  .close-card .cc-title .red{color:var(--hong)}
+  .close-card p{
+    font-family:var(--serif-cn);
+    font-size:13px;color:var(--brown);
+    line-height:1.85;letter-spacing:.02em;
+  }
+
+  /* ===== FOOTER ===== */
+  .pf{
+    background:var(--hong);
+    padding:22px 28px;
+    display:flex;align-items:center;
+    justify-content:space-between;
+  }
+  .pf-left .brand{
+    font-family:var(--serif-cn);
+    font-size:14px;color:#FBF9F4;
+    font-weight:600;letter-spacing:.1em;
+  }
+  .pf-left .brand .dot{color:rgba(251,249,244,.4)}
+  .pf-left .sub{
+    font-family:var(--serif-en);
+    font-size:9.5px;letter-spacing:.28em;
+    text-transform:uppercase;
+    color:rgba(251,249,244,.4);
+    margin-top:3px;
+  }
+  .pf-right{
+    font-family:var(--serif-cn);
+    font-size:11px;color:rgba(251,249,244,.55);
+    letter-spacing:.06em;text-align:right;
+    line-height:1.7;
+  }
+
+  @media(max-width:480px){
+    body{padding:0}
+    .poster{box-shadow:none;border-left:none;border-right:none;max-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="ph">
+    <div class="ph-brand">大米 · AI 操作系统</div>
+    <div class="ph-title">
+      三个月陪跑<br>交付清单
+      <span class="ph-en">3-Month Delivery Manifest</span>
+    </div>
+    <div class="ph-badge">
+      <span class="num">¥ 50,000</span>
+      <span class="unit">· 一对一陪跑，三个月</span>
+    </div>
+  </div>
+
+  <!-- MONTHS -->
+  <div class="months-wrap">
+    <div class="sec-label" style="margin-bottom:16px">
+      <span class="cn">每月交付</span>
+      <span class="en">Monthly Deliverables</span>
+      <span class="ext"></span>
+    </div>
+
+    <!-- Month 01 -->
+    <div class="stage">
+      <div class="stage-mark">
+        <span class="mo">01</span>
+        <span class="mo-cn">第一月</span>
+        <span class="ph">Foundation</span>
+      </div>
+      <div class="stage-body">
+        <div class="s-phase">Phase One</div>
+        <h4>搭地基 <span class="badge">系统蓝图</span></h4>
+        <ul class="chk">
+          <li>业务结构全面梳理 + 诊断报告</li>
+          <li>
+            公域引流 → 私域承接完整路径
+            <span class="note">从"看到你"到"进私域"，这条线设计好并跑通</span>
+          </li>
+          <li>内容定位 & 选题体系搭建</li>
+          <li>第一条流量通道验证上线</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Month 02 -->
+    <div class="stage">
+      <div class="stage-mark">
+        <span class="mo">02</span>
+        <span class="mo-cn">第二月</span>
+        <span class="ph">AI Engine</span>
+      </div>
+      <div class="stage-body">
+        <div class="s-phase">Phase Two</div>
+        <h4>装引擎 <span class="badge">AI 工作流</span></h4>
+        <ul class="chk">
+          <li>
+            内容生产工作流配置完成
+            <span class="note">选题 → 脚本 → 文案，一键生成</span>
+          </li>
+          <li>朋友圈文案自动输出</li>
+          <li>公众号 / 视频号内容自动分发</li>
+          <li>
+            AI 私信自动回复上线
+            <span class="note">24 小时接客，不再漏单</span>
+          </li>
+          <li>客户跟进 & 复购自动化流程</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Month 03 -->
+    <div class="stage">
+      <div class="stage-mark">
+        <span class="mo">03</span>
+        <span class="mo-cn">第三月</span>
+        <span class="ph">Handover</span>
+      </div>
+      <div class="stage-body">
+        <div class="s-phase">Phase Three</div>
+        <h4>交钥匙 <span class="badge">专属工具</span></h4>
+        <ul class="chk">
+          <li>
+            1 个定制业务工具
+            <span class="note">小程序 / 自动化表单 / 话术库，按实际需求定</span>
+          </li>
+          <li>全套系统操作手册 & 交付文档</li>
+          <li>团队上手培训，接手即用、能管、能复制</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARE TABLE -->
+  <div class="cmp-wrap">
+    <div class="sec-label" style="margin-bottom:14px">
+      <span class="cn">相当于什么</span>
+      <span class="en">What You Get</span>
+      <span class="ext"></span>
+    </div>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>现在的做法</th>
+          <th class="hl">三个月陪跑后</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="lbl">内容产出</td>
+          <td class="old">雇人写，月薪 5000+，还不稳定</td>
+          <td class="new">AI 生产，<strong>人工审核即可</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">客户接待</td>
+          <td class="old">全靠人盯，消息一多就漏</td>
+          <td class="new">自动回复，<strong>24h 不漏单</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">获客路径</td>
+          <td class="old">凭感觉做，今天有明天没</td>
+          <td class="new">有系统，<strong>可持续可复制</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">业务工具</td>
+          <td class="old">东拼西凑，用通用软件将就</td>
+          <td class="new"><strong>按你业务定制</strong>，专属好用</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CLOSING CARD -->
+  <div class="close-card">
+    <div class="seal">亲带<br>陪跑</div>
+    <div class="cc-title">
+      三个月后拿到手的<br>
+      <span class="red">不是课程笔记，是套真正在帮你赚钱的系统</span>
+    </div>
+    <p>全程一对一，我本人陪你的生意走。你的账号、你的客户、你的语气，一对一拆解搭建。系统整套交到你手里——能用、能管、能复制到下一条产品线。</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="pf">
+    <div class="pf-left">
+      <div class="brand">大米 <span class="dot">·</span> AI 操作系统</div>
+      <div class="sub">Your Business, On Autopilot</div>
+    </div>
+    <div class="pf-right">
+      每期名额有限<br>先聊清楚再决定
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
