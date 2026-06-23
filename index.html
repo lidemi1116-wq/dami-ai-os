@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大米 · AI 操作系统｜把你自己，复制成一套会自动赚钱的系统</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF9F4;
+    --paper-2:#F4F0E7;
+    --paper-3:#EDE7DA;
+    --hong:#8E2B30;
+    --hong-deep:#6F2025;
+    --ink:#2B2724;
+    --brown:#6B6259;
+    --gray:#A8A094;
+    --line:rgba(43,39,36,.13);
+    --line-soft:rgba(43,39,36,.07);
+    --zhuqing:#7CA36B;
+    --xingmi:#D99A55;
+    --fuling:#E6DECB;
+    --tianqing:#8FA9BB;
+    --anxin:#E2A4A7;
+    --serif-cn:"Noto Serif SC","Songti SC",serif;
+    --serif-en:"Cormorant Garamond",serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--serif-cn);background:var(--paper);color:var(--brown);line-height:2.0;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:400}
+  .wrap{max-width:760px;margin:0 auto;padding:0 32px}
+
+  .eyebrow{font-family:var(--serif-en);font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--hong);font-weight:600}
+  .sec-label{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .sec-label .cn{font-family:var(--serif-cn);font-weight:600;color:var(--hong);font-size:14px;letter-spacing:.3em;white-space:nowrap}
+  .sec-label .en{font-family:var(--serif-en);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);white-space:nowrap}
+  .sec-label .ext{flex:1;height:1px;background:var(--line)}
+
+  h1,h2,h3{font-family:var(--serif-cn);color:var(--ink);font-weight:700;line-height:1.4}
+  .redline{width:46px;height:2px;background:var(--hong);margin:20px 0 0;border:none}
+
+  /* TOP BAR */
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(251,249,244,.88);backdrop-filter:saturate(150%) blur(14px);border-bottom:1px solid var(--line-soft)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:920px}
+  .brand{font-family:var(--serif-cn);font-weight:600;font-size:19px;color:var(--ink);letter-spacing:.06em;display:flex;align-items:baseline;gap:9px}
+  .brand .red{color:var(--hong)}
+  .brand .en{font-family:var(--serif-en);font-size:10px;letter-spacing:.24em;color:var(--gray);text-transform:uppercase}
+  .nav-cta{font-family:var(--serif-cn);font-size:13.5px;color:var(--paper);background:var(--hong);padding:9px 20px;border-radius:2px;text-decoration:none;letter-spacing:.12em;font-weight:500;transition:.25s;border:none;cursor:pointer}
+  .nav-cta:hover{background:var(--hong-deep)}
+
+  /* HERO */
+  .hero{padding:104px 0 84px;text-align:center;position:relative}
+  .hero .corner{font-family:var(--serif-en);font-size:11px;letter-spacing:.4em;color:var(--gray);text-transform:uppercase;margin-bottom:30px}
+  .hero h1{font-size:clamp(36px,8vw,68px);line-height:1.28;letter-spacing:.01em;margin-bottom:30px;font-weight:700}
+  .hero h1 .red{color:var(--hong)}
+  .hero h1 .big{display:block;font-size:clamp(40px,9vw,76px)}
+  .hero .lead{font-size:18px;color:var(--brown);max-width:520px;margin:0 auto 46px;line-height:2.05}
+  .hero .lead b{color:var(--ink);font-weight:600}
+  .btn-main{font-family:var(--serif-cn);font-size:16px;font-weight:500;color:var(--paper);background:var(--hong);padding:17px 46px;border-radius:2px;text-decoration:none;letter-spacing:.16em;transition:.25s;border:none;cursor:pointer;display:inline-block}
+  .btn-main:hover{background:var(--hong-deep);transform:translateY(-2px)}
+  .hero .sub-hint{font-family:var(--serif-cn);font-size:13px;color:var(--gray);letter-spacing:.08em;margin-top:18px}
+
+  /* general section */
+  section.block{padding:78px 0}
+  section.tinted{background:var(--paper-2)}
+  .block h2{font-size:clamp(26px,5vw,38px);line-height:1.5;letter-spacing:.02em;margin-bottom:8px}
+  .block h2 .red{color:var(--hong)}
+  .block .intro{font-size:16px;color:var(--brown);max-width:580px;margin-top:22px;line-height:2.05}
+
+  /* ============ 采访 INTERVIEW ============ */
+  .interview{margin-top:42px;background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+  .iv-head{padding:22px 28px;border-bottom:1px solid var(--line-soft);background:var(--paper-2);display:flex;align-items:center;justify-content:space-between}
+  .iv-head .t{font-family:var(--serif-cn);font-weight:600;font-size:15px;color:var(--ink);letter-spacing:.06em}
+  .iv-head .step-dots{display:flex;gap:7px}
+  .iv-head .sd{width:7px;height:7px;border-radius:50%;background:var(--line);transition:.3s}
+  .iv-head .sd.on{background:var(--hong)}
+  .iv-body{padding:38px 30px;min-height:280px;display:flex;flex-direction:column;justify-content:center}
+  .iv-q-no{font-family:var(--serif-en);font-size:12px;letter-spacing:.24em;color:var(--hong);text-transform:uppercase;margin-bottom:14px;font-weight:600}
+  .iv-q{font-family:var(--serif-cn);font-size:22px;color:var(--ink);font-weight:600;line-height:1.55;margin-bottom:28px;letter-spacing:.03em}
+  .iv-input{width:100%;font-family:var(--serif-cn);border:none;border-bottom:1.5px solid var(--line);background:transparent;padding:12px 2px;font-size:19px;color:var(--ink);outline:none;transition:.25s;letter-spacing:.04em}
+  .iv-input:focus{border-color:var(--hong)}
+  .iv-input::placeholder{color:var(--gray);font-size:16px}
+  .iv-opts{display:flex;flex-direction:column;gap:11px}
+  .iv-opt{font-family:var(--serif-cn);text-align:left;font-size:15.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:15px 20px;border-radius:2px;cursor:pointer;transition:.2s;letter-spacing:.03em;line-height:1.5}
+  .iv-opt:hover{border-color:var(--hong);color:var(--hong);background:var(--paper-2)}
+  .iv-opt.sel{border-color:var(--hong);color:var(--hong);background:var(--paper-2)}
+  .iv-foot{padding:20px 30px;border-top:1px solid var(--line-soft);display:flex;align-items:center;justify-content:space-between;background:var(--paper)}
+  .iv-back{font-family:var(--serif-cn);font-size:13.5px;color:var(--gray);background:none;border:none;cursor:pointer;letter-spacing:.06em;transition:.2s}
+  .iv-back:hover{color:var(--brown)}
+  .iv-back[disabled]{opacity:0;pointer-events:none}
+  .iv-next{font-family:var(--serif-cn);font-size:14px;color:var(--paper);background:var(--hong);padding:11px 28px;border:none;border-radius:2px;cursor:pointer;letter-spacing:.14em;font-weight:500;transition:.25s}
+  .iv-next:hover{background:var(--hong-deep)}
+  .iv-next[disabled]{background:var(--line);color:var(--gray);cursor:default}
+  .iv-anim{animation:ivin .4s ease both}
+  @keyframes ivin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+  /* ============ 分身聊天 CLONE CHAT ============ */
+  .clone-stage{margin-top:42px}
+  .clone-intro{text-align:center;margin-bottom:28px}
+  .clone-intro .nm{color:var(--hong);font-weight:600}
+  .phone{max-width:380px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 18px 56px rgba(43,39,36,.09)}
+  .phone-top{background:var(--paper-2);padding:16px 20px;border-bottom:1px solid var(--line-soft);display:flex;align-items:center;gap:11px}
+  .phone-top .ava{width:36px;height:36px;border-radius:50%;background:var(--hong);color:var(--paper);display:flex;align-items:center;justify-content:center;font-family:var(--serif-cn);font-weight:600;font-size:15px;flex-shrink:0}
+  .phone-top .nm{font-family:var(--serif-cn);font-weight:600;font-size:15px;color:var(--ink);letter-spacing:.04em}
+  .phone-top .tag{font-family:var(--serif-en);font-size:9.5px;letter-spacing:.14em;color:var(--zhuqing);text-transform:uppercase;margin-top:1px}
+  .phone-top .more{margin-left:auto;color:var(--gray);font-size:18px;letter-spacing:.1em}
+  .phone-chat{padding:20px 18px;min-height:340px;background:var(--paper);display:flex;flex-direction:column;gap:9px}
+  .cb{max-width:78%;font-family:var(--serif-cn);font-size:14.5px;line-height:1.6;padding:10px 14px;border-radius:8px;animation:rise .35s ease both;letter-spacing:.02em}
+  .cb.them{align-self:flex-start;background:var(--paper-2);color:var(--ink);border-top-left-radius:2px}
+  .cb.me{align-self:flex-end;background:#95EC69;color:#1a1a1a;border-top-right-radius:2px}
+  .cb.sys{align-self:center;background:none;color:var(--gray);font-size:11.5px;letter-spacing:.06em;padding:4px}
+  @keyframes rise{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+  .cdots{align-self:flex-end;display:flex;gap:4px;padding:11px 14px;background:#95EC69;border-radius:8px;border-top-right-radius:2px;opacity:.8}
+  .cdots i{width:5px;height:5px;border-radius:50%;background:#3a5a2a;animation:bl 1.3s infinite}
+  .cdots i:nth-child(2){animation-delay:.18s}.cdots i:nth-child(3){animation-delay:.36s}
+  @keyframes bl{0%,60%,100%{opacity:.3}30%{opacity:1}}
+  .clone-note{text-align:center;margin-top:26px;font-family:var(--serif-cn);font-size:13.5px;color:var(--brown);line-height:1.9;max-width:480px;margin-left:auto;margin-right:auto}
+  .clone-note .red{color:var(--hong);font-weight:600}
+  .replay{display:block;margin:22px auto 0;font-family:var(--serif-cn);font-size:13px;color:var(--gray);background:none;border:1px solid var(--line);padding:9px 22px;border-radius:2px;cursor:pointer;letter-spacing:.08em;transition:.2s}
+  .replay:hover{border-color:var(--hong);color:var(--hong)}
+
+  /* ============ 生成中 GENERATING ============ */
+  .gen{text-align:center;padding:50px 0}
+  .gen .spinner{width:42px;height:42px;margin:0 auto 24px;border:1.5px solid var(--line);border-top-color:var(--hong);border-radius:50%;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .gen .gt{font-family:var(--serif-cn);font-size:16px;color:var(--ink);letter-spacing:.06em;min-height:26px}
+  .gen .gsub{font-family:var(--serif-en);font-size:11px;letter-spacing:.2em;color:var(--gray);text-transform:uppercase;margin-top:8px}
+
+  /* ============ 环形工作流 ORBIT ============ */
+  .orbit-wrap{margin-top:38px}
+  .orbit-head{text-align:center;margin-bottom:10px}
+  .orbit-head .nm{color:var(--hong);font-weight:600}
+  .orbit-svg{width:100%;max-width:560px;margin:0 auto;display:block}
+  .orbit-tip{text-align:center;font-family:var(--serif-cn);font-size:12.5px;color:var(--gray);letter-spacing:.06em;margin-top:4px}
+  .node-g{cursor:pointer;transition:.2s}
+  .node-g circle.bg{transition:.25s}
+  .node-g:hover circle.bg{fill:var(--hong)}
+  .node-g:hover text{fill:var(--paper)!important}
+  .node-g.active circle.bg{fill:var(--hong)}
+  .node-g.active text{fill:var(--paper)!important}
+
+  /* 环节详情卡 */
+  .node-detail{margin:26px auto 0;max-width:520px;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:0;overflow:hidden;min-height:150px}
+  .nd-inner{padding:26px 28px;animation:ndin .35s ease both}
+  @keyframes ndin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .nd-tag{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+  .nd-tag .role{font-family:var(--serif-en);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:4px 11px;border-radius:2px;font-weight:600}
+  .nd-tag .role.h{color:var(--hong);border:1px solid var(--hong)}
+  .nd-tag .role.a{color:var(--zhuqing);border:1px solid var(--zhuqing)}
+  .nd-tag .num{font-family:var(--serif-en);font-size:12px;color:var(--gray);letter-spacing:.1em}
+  .nd-inner h4{font-family:var(--serif-cn);font-size:20px;color:var(--ink);font-weight:600;margin-bottom:10px;letter-spacing:.04em}
+  .nd-inner p{font-family:var(--serif-cn);font-size:14.5px;color:var(--brown);line-height:1.9}
+  .nd-empty{padding:40px 28px;text-align:center;font-family:var(--serif-cn);font-size:14px;color:var(--gray);letter-spacing:.06em}
+
+  /* ============ 工作流是什么·可视化 WHATIS ============ */
+  .flow-viz{margin-top:42px;display:flex;flex-direction:column;gap:0}
+  .fv-row{display:flex;align-items:stretch;gap:0}
+  .fv-step{flex:1;background:var(--paper);border:1px solid var(--line);padding:22px 18px;text-align:center;position:relative}
+  .fv-step .ic{width:38px;height:38px;margin:0 auto 12px}
+  .fv-step .ic svg{width:38px;height:38px}
+  .fv-step h5{font-family:var(--serif-cn);font-size:15px;color:var(--ink);font-weight:600;margin-bottom:5px;letter-spacing:.03em}
+  .fv-step p{font-family:var(--serif-cn);font-size:12.5px;color:var(--brown);line-height:1.6}
+  .fv-arrow{display:flex;align-items:center;justify-content:center;width:34px;color:var(--hong);font-size:15px;flex-shrink:0}
+  .fv-caption{text-align:center;margin-top:26px;font-family:var(--serif-cn);font-size:15px;color:var(--ink);letter-spacing:.04em;line-height:1.9}
+  .fv-caption .red{color:var(--hong);font-weight:600}
+
+  /* ============ 陪跑路径 ROADMAP ============ */
+  .road{margin-top:44px}
+  .stage{display:flex;border:1px solid var(--line);margin-bottom:16px;background:var(--paper)}
+  .stage-mark{flex-shrink:0;width:92px;border-right:1px solid var(--line);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;background:var(--paper-2)}
+  .stage-mark .mo{font-family:var(--serif-en);font-size:28px;color:var(--hong);font-weight:500;line-height:1}
+  .stage-mark .mo-cn{font-family:var(--serif-cn);font-size:11px;color:var(--gray);letter-spacing:.14em;margin-top:6px}
+  .stage-body{flex:1;padding:22px 26px}
+  .stage-body .ph{font-family:var(--serif-en);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--hong);margin-bottom:6px}
+  .stage-body h4{font-family:var(--serif-cn);font-size:18px;color:var(--ink);font-weight:600;margin-bottom:8px;letter-spacing:.04em}
+  .stage-body p{font-family:var(--serif-cn);font-size:14px;color:var(--brown);line-height:1.85}
+
+  .personal{margin-top:40px;background:var(--paper);border:1px solid var(--line);padding:38px 36px;text-align:center;position:relative}
+  .personal .seal{position:absolute;top:22px;right:26px;width:46px;height:46px;border:1.2px solid var(--hong);border-radius:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--serif-cn);font-size:11px;color:var(--hong);line-height:1.1;font-weight:500}
+  .personal h3{font-family:var(--serif-cn);font-size:22px;color:var(--ink);font-weight:600;margin-bottom:14px;letter-spacing:.06em}
+  .personal h3 .red{color:var(--hong)}
+  .personal p{font-family:var(--serif-cn);font-size:15px;color:var(--brown);max-width:460px;margin:0 auto;line-height:2}
+
+  /* FINAL */
+  .final{background:var(--hong);color:#F6EDE9;padding:90px 0;text-align:center}
+  .final .corner{font-family:var(--serif-en);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,237,233,.6);margin-bottom:24px}
+  .final h2{font-family:var(--serif-cn);font-size:clamp(27px,5vw,40px);color:#FBF9F4;font-weight:600;line-height:1.5;margin-bottom:20px;letter-spacing:.04em}
+  .final .redline{background:#F6EDE9;opacity:.5;margin:0 auto 28px}
+  .final p{font-family:var(--serif-cn);font-size:16px;color:rgba(246,237,233,.82);max-width:460px;margin:0 auto 38px;line-height:2}
+  .final .btn-main{background:#FBF9F4;color:var(--hong);font-weight:600}
+  .final .btn-main:hover{background:#fff}
+  .final .mini{font-family:var(--serif-cn);font-size:12.5px;color:rgba(246,237,233,.6);letter-spacing:.08em;margin-top:22px}
+
+  footer{padding:38px 0;text-align:center;background:var(--paper-2)}
+  footer .fl{font-family:var(--serif-cn);font-size:15px;color:var(--ink);letter-spacing:.1em;font-weight:600;margin-bottom:6px}
+  footer .fl .red{color:var(--hong)}
+  footer .fs{font-family:var(--serif-en);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gray)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:.7s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .hidden{display:none!important}
+
+  @media(max-width:620px){
+    .wrap{padding:0 22px}
+    .hero{padding:70px 0 58px}
+    section.block{padding:56px 0}
+    .fv-row{flex-direction:column}
+    .fv-arrow{width:auto;height:28px;transform:rotate(90deg)}
+    .iv-body{padding:30px 24px}
+    .iv-q{font-size:20px}
+    .stage-mark{width:72px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">大米 <span class="red">AI 操作系统</span> <span class="en">Operating System</span></div>
+    <a class="nav-cta" href="#contact">预约咨询</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="corner">Your Business, On Autopilot</div>
+    <h1>把你自己，<br><span class="big red">复制成一套系统。</span></h1>
+    <p class="lead">它像你一样说话、像你一样接客、像你一样成交——<br><b>而你，睡着了它也在替你赚钱。</b></p>
+    <a class="btn-main" href="#experience">用 60 秒，生成你的那一套</a>
+    <div class="sub-hint">↓ 不用懂技术，填几个问题就行</div>
+  </div>
+</header>
+
+<!-- 工作流是什么·可视化 -->
+<section class="block tinted">
+  <div class="wrap reveal">
+    <div class="sec-label"><span class="cn">先说清楚</span><span class="en">What Is It</span><span class="ext"></span></div>
+    <h2>"AI 工作流"到底是什么？<br><span class="red">一句话：把你重复做的事，串成一条自动的线。</span></h2>
+    <p class="intro">别被"工作流""自动化"这些词吓到。它其实特别简单——你现在每天手动做的这四件事，被一条线自动接力跑完，你只在最前面定一次方向。</p>
+
+    <div class="flow-viz">
+      <div class="fv-row">
+        <div class="fv-step">
+          <div class="ic"><svg viewBox="0 0 38 38" fill="none" stroke="#8E2B30" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="13" r="6"/><path d="M8 31 C8 24, 30 24, 30 31"/></svg></div>
+          <h5>来人</h5>
+          <p>客户从短视频<br>找上门</p>
+        </div>
+        <div class="fv-arrow">→</div>
+        <div class="fv-step">
+          <div class="ic"><svg viewBox="0 0 38 38" fill="none" stroke="#8E2B30" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11 h24 v15 a2 2 0 0 1-2 2 H9 a2 2 0 0 1-2-2 Z"/><path d="M7 12 l12 9 l12-9"/></svg></div>
+          <h5>接住</h5>
+          <p>分身自动回<br>问诊、聊需求</p>
+        </div>
+        <div class="fv-arrow">→</div>
+        <div class="fv-step">
+          <div class="ic"><svg viewBox="0 0 38 38" fill="none" stroke="#8E2B30" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 6 C19 16, 11 20, 11 27 C11 32, 27 32, 27 27 C27 20, 19 16, 19 6 Z"/></svg></div>
+          <h5>养熟</h5>
+          <p>按节奏跟进<br>慢慢养信任</p>
+        </div>
+        <div class="fv-arrow">→</div>
+        <div class="fv-step">
+          <div class="ic"><svg viewBox="0 0 38 38" fill="none" stroke="#8E2B30" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="19" r="11"/><path d="M14 19 l4 4 l7-8"/></svg></div>
+          <h5>成交</h5>
+          <p>跟单到下单<br>自动复购提醒</p>
+        </div>
+      </div>
+    </div>
+    <p class="fv-caption">以前这四步，<span class="red">全靠你一个人盯</span>。<br>现在，整条线交给"你的分身 + AI"自己跑。</p>
+  </div>
+</section>
+
+<!-- ============ 核心体验区 ============ -->
+<section class="block" id="experience">
+  <div class="wrap reveal">
+    <div class="sec-label"><span class="cn">亲手生成</span><span class="en">Build Yours</span><span class="ext"></span></div>
+    <h2>别听我讲，<br><span class="red">用你自己的生意，试一遍。</span></h2>
+    <p class="intro">回答下面几个关于你生意的问题。答完，我当场给你生成两样东西：一个会像你本人一样说话的「数字分身」，和一套专属于你的「AI 操作系统」工作流图。</p>
+
+    <!-- 阶段一：采访 -->
+    <div class="interview" id="ivBox">
+      <div class="iv-head">
+        <span class="t">先认识一下你的生意</span>
+        <div class="step-dots" id="stepDots"></div>
+      </div>
+      <div class="iv-body" id="ivBody"></div>
+      <div class="iv-foot">
+        <button class="iv-back" id="ivBack" disabled>← 上一步</button>
+        <button class="iv-next" id="ivNext" disabled>下一步</button>
+      </div>
+    </div>
+
+    <!-- 阶段二：生成中（默认隐藏） -->
+    <div class="interview hidden" id="genBox">
+      <div class="gen">
+        <div class="spinner"></div>
+        <div class="gt" id="genText">正在读取你的生意…</div>
+        <div class="gsub">Building Your System</div>
+      </div>
+    </div>
+
+    <!-- 阶段三：分身聊天（默认隐藏） -->
+    <div class="clone-stage hidden" id="cloneBox">
+      <div class="clone-intro">
+        <h3 style="font-size:22px;margin-bottom:10px">这是 <span class="nm" id="cloneName">你</span> 的数字分身</h3>
+        <p style="font-family:var(--serif-cn);font-size:14.5px;color:var(--brown);max-width:460px;margin:0 auto;line-height:1.9">下面是一个新客户加到你微信、跟「你的分身」聊天的真实场景。注意看它怎么回——<b style="color:var(--ink)">一句一句、像你本人，不是机器人腔。</b></p>
+      </div>
+      <div class="phone">
+        <div class="phone-top">
+          <div class="ava" id="cloneAva">米</div>
+          <div>
+            <div class="nm" id="cloneTopName">你</div>
+            <div class="tag">Digital Clone &middot; 本人语气</div>
+          </div>
+          <div class="more">···</div>
+        </div>
+        <div class="phone-chat" id="phoneChat"></div>
+      </div>
+      <p class="clone-note">看出来了吗？它不像"AI 客服"那样甩你一大段、硬邀你加微信。<br>它<span class="red">就是你本人</span>——基于你的语气和话术，一句一句自然地聊。</p>
+      <button class="replay" id="replayBtn">↻ 再看一遍</button>
+      <div style="text-align:center;margin-top:30px">
+        <button class="btn-main" id="toFlowBtn">看我为你生成的工作流系统 →</button>
+      </div>
+    </div>
+
+    <!-- 阶段四：环形工作流图（默认隐藏） -->
+    <div class="orbit-wrap hidden" id="orbitBox">
+      <div class="orbit-head">
+        <h3 style="font-size:22px;margin-bottom:8px"><span class="nm" id="orbitName">你</span> 的 AI 操作系统</h3>
+        <p style="font-family:var(--serif-cn);font-size:14px;color:var(--brown);max-width:480px;margin:0 auto 6px;line-height:1.9">这一整圈，就是你的生意自动运转的样子。中间是大脑，外圈八个环节自动接力。</p>
+      </div>
+      <div id="orbitSvgMount"></div>
+      <p class="orbit-tip">↑ 点开任意一个环节，看它怎么替你干活</p>
+      <div class="node-detail" id="nodeDetail">
+        <div class="nd-empty">点上面圆圈里的任意环节，<br>看这一步在你的生意里怎么自动运转。</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 陪跑交付 -->
+<section class="block tinted" id="deliver">
+  <div class="wrap reveal">
+    <div class="sec-label"><span class="cn">我怎么交付</span><span class="en">Three Months</span><span class="ext"></span></div>
+    <h2>刚才那套，<br><span class="red">三个月，我陪你把它变成真的。</span></h2>
+    <p class="intro">网页上生成的是蓝图。真正落地，是我一对一陪你三个月，把这套系统在你的生意里搭起来、跑通、再整套交给你。</p>
+
+    <div class="road">
+      <div class="stage">
+        <div class="stage-mark"><span class="mo">01</span><span class="mo-cn">第一月</span></div>
+        <div class="stage-body"><div class="ph">Foundation</div><h4>搭地基 · 打通公域到私域</h4><p>梳理你的账号与客户，重定位、理选题，把"公域看到 → 引到私域 → 沉淀下来"这条主通道先打通。</p></div>
+      </div>
+      <div class="stage">
+        <div class="stage-mark"><span class="mo">02</span><span class="mo-cn">第二月</span></div>
+        <div class="stage-body"><div class="ph">Clone &amp; Engine</div><h4>造分身 · 训练你的语气与话术</h4><p>用你的真实语料训练数字分身，让它像你本人一样接客；同时把变现 SOP 和自动跟进流程一一装上。</p></div>
+      </div>
+      <div class="stage">
+        <div class="stage-mark"><span class="mo">03</span><span class="mo-cn">第三月</span></div>
+        <div class="stage-body"><div class="ph">Handover</div><h4>交钥匙 · 整套系统复制给你</h4><p>把跑通的 AI 操作系统完整交付，跑顺、教会——你自己能用、能管、能复制到下一家店、下一条产品线。</p></div>
+      </div>
+    </div>
+
+    <div class="personal">
+      <div class="seal">亲带<br>陪跑</div>
+      <h3>全程<span class="red">一对一，我亲自带</span></h3>
+      <p>不是录播课，不是大班群。三个月里，是我本人陪着你的生意一起走——你的账号、你的客户、你的语气，一对一拆解、一对一搭建。所以每一期，名额都有限。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="corner">Start Here</div>
+    <h2>想把刚才那套蓝图，<br>变成你生意里真的系统？</h2>
+    <hr class="redline">
+    <p>加我微信，把你刚才生成的结果发我。我帮你判断：你这套生意，从哪一步切入最快、最值得先做。</p>
+    <a class="btn-main" href="#">微信预约一次免费诊断</a>
+    <div class="mini">每期名额有限 · 先聊清楚，再决定要不要一起做</div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">大米 · <span class="red">AI 操作系统</span></div>
+  <div class="fs">Your Business, On Autopilot</div>
+</footer>
+
+<script>
+(function(){
+  /* ===== 采访问题配置 ===== */
+  var QS=[
+    {key:'name',type:'text',no:'01 / 05',q:'先怎么称呼你？',ph:'输入你的名字或昵称，比如「大米」',hint:'这会成为你数字分身的名字'},
+    {key:'biz',type:'opt',no:'02 / 05',q:'你现在主要做什么生意？',opts:[
+      {v:'养生食养',t:'养生 / 食养 / 调理'},
+      {v:'母婴儿推',t:'母婴 / 儿推 / 育儿'},
+      {v:'美业医美',t:'美业 / 美容 / 医美'},
+      {v:'知识教培',t:'知识付费 / 培训 / 教学'},
+      {v:'其他实体',t:'其他实体 / 门店生意'}
+    ]},
+    {key:'channel',type:'opt',no:'03 / 05',q:'客户现在主要从哪来？',opts:[
+      {v:'短视频',t:'抖音 / 视频号等短视频'},
+      {v:'门店',t:'线下门店 / 老客户介绍'},
+      {v:'朋友圈',t:'微信朋友圈 / 社群'},
+      {v:'刚起步',t:'还没稳定来源，刚起步'}
+    ]},
+    {key:'pain',type:'opt',no:'04 / 05',q:'最让你头疼的是哪一步？',opts:[
+      {v:'转化',t:'有人来，但成交不了'},
+      {v:'接待',t:'消息回不过来，顾不上'},
+      {v:'体系',t:'动作零散，没成体系'},
+      {v:'不懂AI',t:'知道 AI 火，但不会用在生意上'}
+    ]},
+    {key:'product',type:'text',no:'05 / 05',q:'你卖的核心产品 / 服务是什么？',ph:'一句话，比如「玫瑰玉灵膏」「小儿推拿调理」',hint:'分身聊天时会用到它'}
+  ];
+
+  var ans={},cur=0;
+  var ivBody=document.getElementById('ivBody');
+  var ivNext=document.getElementById('ivNext');
+  var ivBack=document.getElementById('ivBack');
+  var stepDots=document.getElementById('stepDots');
+
+  /* 渲染步骤圆点 */
+  QS.forEach(function(){var s=document.createElement('span');s.className='sd';stepDots.appendChild(s);});
+  function paintDots(){[].forEach.call(stepDots.children,function(d,i){d.classList.toggle('on',i<=cur);});}
+
+  function checkNext(){
+    var q=QS[cur];
+    var ok = q.type==='text' ? (ans[q.key]&&ans[q.key].trim().length>0) : !!ans[q.key];
+    ivNext.disabled=!ok;
+  }
+
+  function render(){
+    var q=QS[cur];
+    var h='<div class="iv-anim">';
+    h+='<div class="iv-q-no">'+q.no+'</div>';
+    h+='<div class="iv-q">'+q.q+'</div>';
+    if(q.type==='text'){
+      h+='<input class="iv-input" id="ivInput" type="text" placeholder="'+q.ph+'" value="'+(ans[q.key]||'')+'" autocomplete="off">';
+      if(q.hint)h+='<div style="font-family:var(--serif-cn);font-size:12.5px;color:var(--gray);margin-top:12px;letter-spacing:.04em">'+q.hint+'</div>';
+    }else{
+      h+='<div class="iv-opts">';
+      q.opts.forEach(function(o){
+        var sel=ans[q.key]===o.v?' sel':'';
+        h+='<button class="iv-opt'+sel+'" data-v="'+o.v+'">'+o.t+'</button>';
+      });
+      h+='</div>';
+    }
+    h+='</div>';
+    ivBody.innerHTML=h;
+    ivBack.disabled = cur===0;
+    ivNext.textContent = cur===QS.length-1 ? '生成我的系统 →' : '下一步';
+    paintDots();
+    checkNext();
+
+    if(q.type==='text'){
+      var inp=document.getElementById('ivInput');
+      inp.addEventListener('input',function(){ans[q.key]=inp.value;checkNext();});
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!ivNext.disabled)ivNext.click();});
+      setTimeout(function(){inp.focus();},120);
+    }else{
+      [].forEach.call(ivBody.querySelectorAll('.iv-opt'),function(b){
+        b.addEventListener('click',function(){
+          ans[q.key]=b.getAttribute('data-v');
+          [].forEach.call(ivBody.querySelectorAll('.iv-opt'),function(x){x.classList.remove('sel');});
+          b.classList.add('sel');
+          checkNext();
+          setTimeout(function(){if(!ivNext.disabled&&cur<QS.length-1)ivNext.click();},260);
+        });
+      });
+    }
+  }
+
+  ivNext.addEventListener('click',function(){
+    if(ivNext.disabled)return;
+    if(cur<QS.length-1){cur++;render();}
+    else{startGenerate();}
+  });
+  ivBack.addEventListener('click',function(){if(cur>0){cur--;render();}});
+
+  render();
+
+  /* ===== 生成过渡 ===== */
+  var ivBox=document.getElementById('ivBox');
+  var genBox=document.getElementById('genBox');
+  var genText=document.getElementById('genText');
+  var cloneBox=document.getElementById('cloneBox');
+  var orbitBox=document.getElementById('orbitBox');
+
+  function startGenerate(){
+    ivBox.classList.add('hidden');
+    genBox.classList.remove('hidden');
+    var name=ans.name||'你';
+    var steps=[
+      '正在读取「'+name+'」的生意…',
+      '学习你的语气和说话方式…',
+      '配置你的专属自动化环节…',
+      '你的 AI 操作系统已就绪 ✓'
+    ];
+    var i=0;genText.textContent=steps[0];
+    var t=setInterval(function(){
+      i++;
+      if(i<steps.length){genText.textContent=steps[i];}
+      else{clearInterval(t);genBox.classList.add('hidden');showClone();}
+    },1100);
+  }
+
+  /* ===== 分身聊天：根据答案定制，一句一句回 ===== */
+  var phoneChat=document.getElementById('phoneChat');
+  function buildScript(){
+    var name=ans.name||'我';
+    var prod=(ans.product&&ans.product.trim())||'我们家的调理产品';
+    // 行业相关的自然话术（口语、短句、像本人）
+    var bizWord={
+      '养生食养':'调理','母婴儿推':'孩子的情况','美业医美':'状态','知识教培':'学习上','其他实体':'需求'
+    }[ans.biz]||'情况';
+    // [who=对方客户, me=你的分身]
+    return [
+      {who:'sys',t:'对方通过你的二维码添加，已通过'},
+      {who:'them',t:'在吗？刷到你视频加的你'},
+      {who:'me',t:'在的在的~'},
+      {who:'me',t:'刚看到，你说'},
+      {who:'them',t:'就是想了解下你做的那个'},
+      {who:'me',t:'嗯嗯 你是自己想了解，还是给家里人看看？'},
+      {who:'them',t:'给我自己 最近状态一直不太好'},
+      {who:'me',t:'懂 那我多问一句啊'},
+      {who:'me',t:'你主要是哪方面不舒服？我好给你对一下'},
+      {who:'them',t:'就睡不好 白天也没精神'},
+      {who:'me',t:'这种挺常见的 别太担心'},
+      {who:'me',t:'像你这情况 我一般会先建议从'+bizWord+'入手，不急着上来就推产品'},
+      {who:'me',t:prod+'是适合你这种的，但得先看你具体体质'},
+      {who:'them',t:'那大概怎么弄啊'},
+      {who:'me',t:'这样 我给你拉个简单的问诊 两三个问题'},
+      {who:'me',t:'对完我再跟你说具体怎么调、要不要用，行不？'},
+      {who:'them',t:'行 你说'},
+      {who:'sys',t:'—— 以上全程由「'+name+'」的数字分身自动完成 ——'}
+    ];
+  }
+
+  function playClone(){
+    phoneChat.innerHTML='';
+    var name=ans.name||'你';
+    document.getElementById('cloneName').textContent=name;
+    document.getElementById('cloneTopName').textContent=name;
+    document.getElementById('cloneAva').textContent=name.charAt(0);
+    var script=buildScript();
+    var idx=0;
+    function step(){
+      if(idx>=script.length)return;
+      var m=script[idx];
+      if(m.who==='sys'){
+        addBubble('sys',m.t);idx++;setTimeout(step,650);return;
+      }
+      if(m.who==='them'){
+        addBubble('them',m.t);idx++;setTimeout(step,700);return;
+      }
+      // me: 先显示打字气泡，再出文字（模拟真人一句句打）
+      var d=document.createElement('div');d.className='cdots';d.innerHTML='<i></i><i></i><i></i>';
+      phoneChat.appendChild(d);phoneChat.scrollTop=phoneChat.scrollHeight;
+      var delay=Math.min(1300, 400+m.t.length*55);
+      setTimeout(function(){
+        d.remove();addBubble('me',m.t);idx++;
+        // 连续的me消息间隔短一点
+        var nextIsMe = script[idx]&&script[idx].who==='me';
+        setTimeout(step, nextIsMe?520:760);
+      },delay);
+    }
+    setTimeout(step,400);
+  }
+  function addBubble(cls,t){
+    var b=document.createElement('div');b.className='cb '+cls;b.textContent=t;
+    phoneChat.appendChild(b);phoneChat.scrollTop=phoneChat.scrollHeight;
+  }
+
+  function showClone(){
+    cloneBox.classList.remove('hidden');
+    cloneBox.scrollIntoView({behavior:'smooth',block:'start'});
+    playClone();
+  }
+  document.getElementById('replayBtn').addEventListener('click',playClone);
+  document.getElementById('toFlowBtn').addEventListener('click',function(){
+    showOrbit();
+    orbitBox.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  /* ===== 环形工作流图：纸白底+淳红线，动态生成 ===== */
+  var orbitMount=document.getElementById('orbitSvgMount');
+  var nodeDetail=document.getElementById('nodeDetail');
+
+  function nodeData(){
+    var name=ans.name||'你';
+    var prod=(ans.product&&ans.product.trim())||'你的产品';
+    // 8环节，role: h=人 a=自动；按客户痛点高亮"自动接待"
+    return [
+      {k:'内容',en:'Content',role:'h',d:'你定方向，AI 帮你想选题、写脚本。每天该发什么、怎么说，不再卡壳。'},
+      {k:'分发',en:'Distribute',role:'a',d:'一条内容自动适配多平台分发，覆盖更多刷到你的人，不用一个个手动搬。'},
+      {k:'引流',en:'Inflow',role:'a',d:'刷到的人被自动引导加到你的私域，留下来，成为你能反复触达的人。'},
+      {k:'接待',en:'Reception',role:'a',hot:true,d:'这就是你刚体验的——「'+name+'」的数字分身自动接客，像你本人一样一句句聊，问诊、答疑、铺垫。'},
+      {k:'成交',en:'Deal',role:'a',d:'分身跟单到下单，把「'+prod+'」自然推进到成交，该催的催、该发的发。'},
+      {k:'复购',en:'Repeat',role:'a',d:'成交后自动回访、关怀、提醒复购，把一次性买家养成长期老客。'},
+      {k:'沉淀',en:'Archive',role:'a',d:'每一次成交对话都沉淀成案例和素材，反过来喂给内容环节，越跑越准。'},
+      {k:'决策',en:'Decision',role:'h',d:'你只看核心数据、拍板策略、处理大客户。日常杂活，整圈都帮你跑完了。'}
+    ];
+  }
+
+  function buildOrbit(){
+    var nodes=nodeData();
+    var W=560,H=560,cx=280,cy=280,R=200,r=46;
+    var s='<svg class="orbit-svg" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="你的AI操作系统工作流图">';
+    // 外圈虚线轨道
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#8E2B30" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 6"/>';
+    var n=nodes.length, pts=[];
+    for(var i=0;i<n;i++){
+      var ang=(-90 + i*(360/n))*Math.PI/180;
+      pts.push({x:cx+R*Math.cos(ang), y:cy+R*Math.sin(ang)});
+    }
+    // 节点间的流动箭头（顺时针弧线）
+    for(var i=0;i<n;i++){
+      var a=pts[i], b=pts[(i+1)%n];
+      var mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+      // 控制点稍微外推，形成弧线感
+      var dx=mx-cx, dy=my-cy, dl=Math.sqrt(dx*dx+dy*dy);
+      var ox=cx+dx/dl*(R+16), oy=cy+dy/dl*(R+16);
+      // 起止点收缩到圆边缘外
+      var av=Math.atan2(a.y-cy,a.x-cx), bv=Math.atan2(b.y-cy,b.x-cx);
+      var sx=a.x+(r+6)*Math.cos(av+0.32), sy=a.y+(r+6)*Math.sin(av+0.32);
+      var ex=b.x+(r+10)*Math.cos(bv-0.32), ey=b.y+(r+10)*Math.sin(bv-0.32);
+      s+='<path d="M'+sx+' '+sy+' Q'+ox+' '+oy+' '+ex+' '+ey+'" fill="none" stroke="#8E2B30" stroke-opacity="0.32" stroke-width="1.2" marker-end="url(#ah)"/>';
+    }
+    // 中心大脑
+    s+='<circle cx="'+cx+'" cy="'+cy+'" r="78" fill="#8E2B30"/>';
+    s+='<text x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="19" font-weight="600" fill="#FBF9F4" letter-spacing="2">AI 大脑</text>';
+    s+='<text x="'+cx+'" y="'+(cy+16)+'" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" fill="#FBF9F4" fill-opacity="0.7" letter-spacing="2">YOUR CORE SYSTEM</text>';
+    s+='<text x="'+cx+'" y="'+(cy+38)+'" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="12" fill="#FBF9F4" fill-opacity="0.7" letter-spacing="3">'+(ans.name||'你')+' 的分身</text>';
+    // 中心到各节点细线
+    for(var i=0;i<n;i++){
+      var p=pts[i];var lv=Math.atan2(p.y-cy,p.x-cx);
+      var l1x=cx+82*Math.cos(lv),l1y=cy+82*Math.sin(lv);
+      var l2x=p.x-(r+2)*Math.cos(lv),l2y=p.y-(r+2)*Math.sin(lv);
+      s+='<line x1="'+l1x+'" y1="'+l1y+'" x2="'+l2x+'" y2="'+l2y+'" stroke="#8E2B30" stroke-opacity="0.13" stroke-width="1"/>';
+    }
+    // 8个节点
+    for(var i=0;i<n;i++){
+      var p=pts[i],nd=nodes[i];
+      var hot=nd.hot?' data-hot="1"':'';
+      s+='<g class="node-g" data-i="'+i+'"'+hot+'>';
+      s+='<circle class="bg" cx="'+p.x+'" cy="'+p.y+'" r="'+r+'" fill="#FBF9F4" stroke="#8E2B30" stroke-width="'+(nd.hot?'1.8':'1')+'" stroke-opacity="'+(nd.hot?'1':'0.4')+'"/>';
+      s+='<text x="'+p.x+'" y="'+(p.y-3)+'" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="16" font-weight="600" fill="#2B2724" letter-spacing="1">'+nd.k+'</text>';
+      s+='<text x="'+p.x+'" y="'+(p.y+15)+'" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="10" fill="#A8A094" letter-spacing="1.5">'+nd.en.toUpperCase()+'</text>';
+      s+='</g>';
+      // hot标记
+      if(nd.hot){
+        s+='<text x="'+p.x+'" y="'+(p.y+r+18)+'" text-anchor="middle" font-family="Noto Serif SC,serif" font-size="11.5" font-weight="600" fill="#8E2B30" letter-spacing="1">← 你刚体验的这步</text>';
+      }
+    }
+    // 箭头marker
+    s+='<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M2 2 L7 5 L2 8" fill="none" stroke="#8E2B30" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
+    s+='</svg>';
+    return s;
+  }
+
+  var orbitBuilt=false;
+  function showOrbit(){
+    orbitBox.classList.remove('hidden');
+    if(orbitBuilt)return;
+    document.getElementById('orbitName').textContent=ans.name||'你';
+    orbitMount.innerHTML=buildOrbit();
+    var nodes=nodeData();
+    [].forEach.call(orbitMount.querySelectorAll('.node-g'),function(g){
+      g.addEventListener('click',function(){
+        [].forEach.call(orbitMount.querySelectorAll('.node-g'),function(x){x.classList.remove('active');});
+        g.classList.add('active');
+        var nd=nodes[+g.getAttribute('data-i')];
+        var role=nd.role==='h'?'<span class="role h">You · 你来定</span>':'<span class="role a">Auto · 自动跑</span>';
+        nodeDetail.innerHTML='<div class="nd-inner"><div class="nd-tag">'+role+'<span class="num">'+nd.en.toUpperCase()+'</span></div><h4>'+nd.k+'</h4><p>'+nd.d+'</p></div>';
+      });
+    });
+    // 默认高亮"接待"那一环
+    var hotG=orbitMount.querySelector('.node-g[data-hot="1"]');
+    if(hotG)hotG.click();
+    orbitBuilt=true;
+  }
+
+  /* reveal 动画 */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.1});
+    document.querySelectorAll('.reveal').forEach(function(r){io.observe(r);});
+  }else{document.querySelectorAll('.reveal').forEach(function(r){r.classList.add('in');});}
+})();
+</script>
+</body>
+</html>
